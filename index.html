@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Cleaning estimate</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#f8f7f2;--ink:#143f37;--text:#233f38;--muted:#566e65;--hair:#dce4da;--sage:#eaf3e9;--sun:#ffda83;--paper:#fff;--shadow:0 5px 20px #20483906}
+body{margin:0;color:var(--text);background:var(--bg);font:16px/1.45 "Open Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0} h1,h2,h3{color:var(--ink)}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0;font-weight:600}
+button,a,.choice,.addon{transition:background-color .12s,box-shadow .12s}button:disabled{opacity:.3;cursor:default}
+[hidden]{display:none!important}:focus-visible,.choice:has(input:focus-visible),.addon:has(input:focus-visible){outline:3px solid #df8930;outline-offset:3px}
+svg.ico{width:19px;height:19px;flex:none;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{width:min(1060px,92%);margin:auto}
+.row,.pair,.brand,.button,.tools{display:flex;align-items:center;gap:10px}.pair{justify-content:space-between}
+.button{justify-content:center;padding:11px 17px;line-height:1.3;text-decoration:none;font-weight:650;border-radius:10px;font-size:14px;min-height:44px}
+.light{background:var(--sun);color:#13382f}.light:hover{background:#ffe6a6}
+.dark{background:var(--ink);color:#fff}.dark:hover{background:#235448}.plain{border:1px solid #becdc3}.plain:hover{background:#eaf2eb}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.8px;overflow-wrap:anywhere;line-height:1.2}.brand>svg{width:35px;flex:none}
+.intro{min-height:222px;gap:10px;padding:24px 2.3% 19px 0}
+.intro h1{font-family:Georgia,"Liberation Serif",serif;letter-spacing:-.048em;font-weight:400;font-size:clamp(36px,5vw,65px);line-height:1.04;margin:19px 0 10px}
+.intro p{color:var(--muted);font-size:15px}.art{flex:none;width:29%;max-width:300px}.art svg{display:block;width:100%;height:auto}
+.sample{display:inline-block;font-size:11px;line-height:1.3;padding:4px 9px;border-radius:6px;letter-spacing:.01em;background:#f8eaca;color:#75531c;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:25px;align-items:start;padding-bottom:34px}
+.sheet,.receipt{border-radius:23px;padding:28px 30px;box-shadow:var(--shadow)}
+.sheet{background:var(--paper);border:1px solid var(--hair)}
+fieldset{min-width:0;border:0;margin:0;padding:0}
+legend,.heading{font-size:18px;padding:0;font-weight:700;letter-spacing:-.45px;color:var(--ink);margin-bottom:15px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choice{display:flex;position:relative;flex-direction:column;align-items:start;gap:10px;border:1px solid #d3ddd5;border-radius:14px;cursor:pointer;padding:15px 14px 12px;font-size:14px;font-weight:650;color:var(--ink)}
+.choice .ico{width:25px;height:25px;stroke-width:1.55}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice:after{content:"";width:14px;height:14px;position:absolute;right:12px;top:14px;border:1px solid #b4c4ba;border-radius:50%}
+.choice:hover,.addon:hover{background:#f3f7f0}
+.choice:has(input:checked){background:var(--sage);border-color:#266451;box-shadow:inset 0 0 0 .6px #266451}
+.choice:has(input:checked):after{background:#165640;border-color:#165640;box-shadow:inset 0 0 0 3px var(--sage)}
+.rule{height:1px;background:var(--hair);margin:23px 0}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.room{padding:13px 15px 9px;border:1px solid var(--hair);border-radius:14px}
+.room h3{font-weight:600;font-size:14px}.stepper{margin-top:8px}.stepper button{border-radius:50%;height:36px;width:36px;display:grid;place-items:center;color:var(--ink);background:#eef3ed}
+.stepper button:hover:enabled{background:#dfeade}
+.stepper output{font-weight:650;font-size:19px;font-variant-numeric:tabular-nums}
+.addon{display:flex;gap:12px;align-items:center;padding:10px 5px;margin:0 -5px;border-radius:8px;cursor:pointer;font-size:15px}
+.addon input{margin:0;width:20px;height:20px;accent-color:var(--ink);cursor:pointer}.addon span:last-child{margin-left:auto;color:#416655;font-size:14px;font-variant-numeric:tabular-nums}
+.extras legend{margin-bottom:4px}
+.receipt{position:sticky;top:16px;color:#f4faf4;background:var(--ink);padding:30px}
+.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:700}
+.receipt h2{color:#c9e1ce}.link{font-weight:550;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.total{margin:12px 0 0;line-height:1.1;letter-spacing:-.048em;font-size:clamp(38px,4.6vw,58px);font-weight:500;font-family:Georgia,"Liberation Serif",serif;word-break:break-word;font-variant-numeric:lining-nums}
+.receipt .rule{background:#ffffff30;margin:20px 0}
+.receipt .item{font-size:14px;margin:11px 0;gap:18px;color:#e3efe6}.item span:last-child{font-variant-numeric:tabular-nums;text-align:right;color:white}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+.receipt .small{color:#c9dfd2;margin-top:7px;overflow-wrap:anywhere}
+.actions{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:22px}.actions .button{padding:12px 8px;min-width:0;gap:7px}
+.actions .light{grid-column:1/-1;font-size:15px;min-height:49px}.ghost{background:#ffffff0e;border:1px solid #ffffff40}.ghost:hover{background:#ffffff1c}
+#copyMsg{font-size:13px;color:var(--sun);margin-top:10px}textarea{width:100%;height:160px;margin-top:12px;border-radius:8px;padding:12px}
+#bottom{margin-top:17px;text-align:center;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:930px){.grid{gap:16px;grid-template-columns:1.35fr 1fr}.sheet,.receipt{padding:22px}.choice{padding:14px 10px 11px}.intro{min-height:190px}}
+@media(max-width:760px){.wrap{width:min(92%,540px)}.grid{grid-template-columns:1fr;gap:16px}.intro{position:relative;padding:26px 0 20px;min-height:0}.intro h1{margin-top:23px;font-size:clamp(32px,7.8vw,44px)}.intro p{font-size:14px}.art{position:absolute;right:0;top:10px;width:90px}.brand{font-size:17px;gap:7px;max-width:calc(100% - 93px);flex-wrap:wrap}.brand>svg{width:28px}.brand #name{max-width:calc(100% - 38px)}.sample{font-size:10px;padding:3px 6px}.receipt{position:static}.sheet,.receipt{border-radius:18px;padding:20px}.total{font-size:46px}.choice{font-size:13px}.choices,.rooms{gap:8px}.room{padding:11px}.stepper button{height:34px;width:34px}.rule{margin:19px 0}.addon{font-size:14px}}
+@media(max-width:420px){.choice{font-size:12px;padding:11px 8px 10px}.choice:after{top:10px;right:9px;width:12px;height:12px}.choice .ico{width:22px;height:22px}.sheet{padding:16px}.room{padding:10px 7px}.intro p{max-width:330px}.stepper{gap:2px}}
+@media print{body{background:white;color:#111}.studio,dialog,.sheet,.actions,.link,#copyMsg,textarea{display:none!important}.wrap{width:95%}.grid{display:block}.receipt{position:relative;border:1px solid #444;background:white}.receipt *{color:#111!important}.receipt .rule{background:#aaa}.intro{min-height:0}.total{font-size:46px}.art{width:170px}.intro h1{font-size:42px}}
+
+.quickTotal{display:none}
+@media screen and (max-width:760px){
+.quickTotal{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;color:#fff9eb;background:var(--ink);padding:11px 16px;text-decoration:none;border-radius:13px;margin:0 auto 12px;box-shadow:var(--shadow);font-size:14px}
+.quickTotal strong{font-variant-numeric:tabular-nums;font-size:17px;color:var(--sun)}
+#estimate{scroll-margin-top:62px}
+}
+@media print{.intro p{display:none!important}.intro{padding:0 0 20px;min-height:0}.receipt{break-inside:avoid}#bottom{font-size:14px}.receipt .small{color:black}.intro h1{margin:10px 0}.receipt h2{font-size:13px}}
+</style>
+
+
+</head>
+<body>
+<noscript><p>This calculator needs JavaScript. Save the HTML file and open it in a browser.</p></noscript>
+
+
+<main class="wrap">
+<header class="intro pair">
+<div>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#216251" d="M20 19C-4 25-1-4 14 4q7 4 6 15M21 20C17-5 45 0 36 14q-4 6-15 6M20 21C43 16 43 44 27 36q-7-4-7-15M19 20C24 44-5 41 4 26q4-6 15-6"></path><path fill="#ffda83" d="M20 8Q20 20 32 20Q20 20 20 32Q20 20 8 20Q20 20 20 8"></path></svg><span id="name"></span><span class="sample" id="badge">Sample rates</span></div>
+<h1>Cleaning estimate</h1><p>Choose your service and rooms to see the price for one visit.</p>
+</div>
+<div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 180" fill="none" aria-hidden="true">
+  <defs>
+    <clipPath id="room-glass"><path d="M134 103V62a48 48 0 0 1 96 0v41Z"></path></clipPath>
+    <path id="room-twinkle" d="M0-10Q1-1 8 0 1 1 0 10-1 1-8 0-1-1 0-10Z"></path>
+  </defs>
+  <g stroke="#143f37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 134h278" stroke-width="1.5"></path>
+    <path fill="#fffdf4" d="M128 105V62a54 54 0 1 1 108 0v43Z"></path>
+    <g clip-path="url(#room-glass)" stroke="none">
+      <path fill="#dfede5" d="M130 12h104v94H130Z"></path>
+      <circle cx="207" cy="48" r="15" fill="#ffbe63"></circle>
+      <path d="M147 54c2-5 6-7 12-7a9.5 9.5 0 0 1 17 7Zm55 7c4-5 7-5 12-5q7-13 18-3l6 8Z" fill="#fffef5"></path>
+      <path fill="#a4c3aa" d="M123 69q31-12 57 14 18-21 56-16v41H124Z"></path>
+      <path fill="#6d9d83" d="M157 105q26-35 84-24v24Z"></path>
+      <path stroke="#143f37" stroke-width="1.3" d="M159 33q3-.3 5 3 2-4 5-4m-1-6q2 0 3 2 1-2 3-2"></path>
+    </g>
+    <path d="M134 103V62a48 48 0 1 1 96 0v41Zm48-89v89m-48-41h96" stroke-width="1.65"></path>
+    <rect x="123" y="103" width="118" height="6" rx="2" fill="#fffdf4"></rect>
+    <ellipse cx="152" cy="151" rx="126" ry="20.5" fill="#ead9bb"></ellipse>
+    <ellipse cx="152" cy="151" rx="112" ry="15.5" stroke-width="1.15"></ellipse>
+    <ellipse cx="152" cy="151" rx="106" ry="13" stroke-width="1.15"></ellipse>
+    <path fill="#143f37" opacity=".16" stroke="none" d="M43 146q2-3 32-4 11-7 70-5 77 0 80 10 1 10-83 10-49 0-56-7-38 0-43-4Z"></path>
+    <path fill="#143f37" d="M245 135c1-3 43-4 43 1q-3 5-26 5-23-1-17-6Z" opacity=".16" stroke="none"></path>
+    <!-- Rubber plant -->
+    <g>
+      <path d="M255 113q9-40-4-65m4 56q-6-25-29-30m30 33q6-17 16-26m-15-6q2-10 15-21m-16 55 12-9"></path>
+      <path d="M253 55q-19-7-13-28 16 4 13 28Z" fill="#689b73"></path>
+      <path d="M263 64q-2-22 22-23-1 19-22 23Z" fill="#93b349"></path>
+      <path fill="#326750" d="M256 77q-18-1-24-24 22 1 24 24Zm9 9q6-21 29-17-6 18-29 17Z"></path>
+      <path fill="#8bb197" d="M242 84q-13 8-30-9 15-10 30 9Zm20 19q13-19 29-7-15 14-29 7Z"></path>
+      <path d="M251 105q-17-14-31-4 11 12 31 4Z" fill="#447b56"></path>
+      <path d="M253 115q-2-12-16-14m7-17-17-6m29-1-15-15m11-10-6-15m17 27 13-15m-11 37 17-11m-22 29q6-6 19-6" stroke-width="1.4"></path>
+      <path d="m235 110 5 21q3 9 16 9t16-9l5-21Z" fill="#de8967"></path>
+      <path d="M240 119q4 18 10 18" stroke="#fff0cd" stroke-width="2.5"></path>
+      <rect x="232" y="108" width="48" height="7" rx="2.8" fill="#eea27b"></rect>
+    </g>
+    <!-- Side table -->
+    <path fill="#143f37" d="m44 114-4 30h-4l1-31Zm22 0 7 30h4l-4-31Zm-13-2 1 35h4l2-35Z"></path>
+    <rect x="22" y="106" width="65" height="9" rx="4.5" fill="#df8d6d"></rect>
+    <path fill="#fffdf4" d="M31 100h39v6H31a3 3 0 1 1 0-6Z"></path>
+    <path fill="#83ad95" d="M35 95h36a2.5 2.5 0 0 1 0 5H35Z"></path>
+    <path fill="#fffdf4" d="M60 84c13-6 11 8-1 7ZM38 81h23q1 14-11 14T38 81Z"></path>
+    <path d="M47 75q-4-4 0-8m6 8q4-4 0-8" stroke-width="1.45"></path>
+    <!-- Lounge chair -->
+    <path d="m96 131-5 20h6l10-21Zm80 0 8 20h6l-3-22Zm27-6 4 18h5v-20Z" fill="#143f37"></path>
+    <path fill="#e9af4e" d="M94 118 79 76Q70 45 98 41l48-4q25-3 34 19l18 53Z"></path>
+    <path fill="#ffdb75" d="M111 114 90 65q-5-16 10-24l47-4q24-2 33 19l20 54Z"></path>
+    <path d="M112 66q6 0 6-6m17 4q5 0 5-6m17 4q5 0 5-6" stroke-width="1.5"></path>
+    <path fill="#efb651" d="M185 114V90q0-10 10-12l7-1q13 0 13 13v31q0 15-18 17l-21 1Z"></path>
+    <path d="M197 80q8 2 8 11v14" stroke-width="1.35"></path>
+    <path fill="#efb651" d="m92 113 112-2-2 15q0 14-16 15H99Z"></path>
+    <path d="M109 109q3-10 15-11l62-1q17-1 18 14t-13 15h-77Z" fill="#ffdd7c"></path>
+    <path d="M126 113h61q12 0 14-4" stroke-width="1.4"></path>
+    <path d="M79 100Q76 86 93 85l10-1q12-1 15 12l6 29q3 16-12 16H98q-12 0-14-13Z" fill="#ffd368"></path>
+    <path d="M91 86q12 2 13 13l6 30q1 9-6 12" stroke-width="1.5"></path>
+    <path d="M86 98q0-5 5-5m6-36q1-7 9-9" stroke="#fff1b5" stroke-width="3"></path>
+    <g transform="rotate(-13 150 86)">
+      <path d="M128 67q5-3 11 1 11-2 20 0 9-4 12 0-3 7-2 12 3 8 0 19 4 11-7 6-13 2-24 0-11 5-9-5-4-13 1-24Z" fill="#fff9e7"></path>
+      <path d="M149 81c-8-13-19 4-5 6-13 9 5 18 6 5 8 12 19-5 5-6 12-9-5-18-6-5Z" stroke-width="1.45" fill="#e68d69"></path>
+      <circle cx="149.5" cy="86.5" r="3.4" stroke-width="1.4" fill="#ffdb75"></circle>
+    </g>
+    <g fill="#ffda74" stroke-width="1.55">
+      <use href="#room-twinkle" transform="translate(50 39) scale(1.28)"></use>
+      <use href="#room-twinkle" transform="translate(67 22) scale(.65)"></use>
+      <use href="#room-twinkle" transform="translate(26 62) scale(.61)" fill="#fffef5"></use>
+      <use href="#room-twinkle" transform="translate(277 19) scale(.9)"></use>
+      <use href="#room-twinkle" transform="translate(225 123) scale(.67)" fill="#fffef5"></use>
+    </g>
+  </g>
+</svg>
+</div>
+</header>
+<a class="quickTotal" href="#estimate"><span>View estimate</span><strong id="quickAmount"></strong></a>
+<div class="grid">
+<section class="sheet" aria-label="Cleaning options">
+<fieldset><legend>Cleaning type</legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="type" value="0" checked=""><i data-i="house"></i>Standard</label>
+<label class="choice"><input type="radio" name="type" value="1"><i data-i="shine"></i>Deep clean</label>
+<label class="choice"><input type="radio" name="type" value="2"><i data-i="box"></i>Move-out</label>
+</div>
+</fieldset>
+<div class="rule"></div>
+<h2 class="heading">Home size</h2>
+<div class="rooms">
+<div class="room"><h3>Bedrooms</h3><div class="pair stepper"><button data-room="beds" data-delta="-1" aria-label="Remove bedroom"><i data-i="minus"></i></button><output id="beds" aria-label="Bedrooms">2</output><button data-room="beds" data-delta="1" aria-label="Add bedroom"><i data-i="plus"></i></button></div></div>
+<div class="room"><h3>Bathrooms</h3><div class="pair stepper"><button data-room="baths" data-delta="-0.5" aria-label="Remove half a bathroom"><i data-i="minus"></i></button><output id="baths" aria-label="Bathrooms">1</output><button data-room="baths" data-delta="0.5" aria-label="Add half a bathroom"><i data-i="plus"></i></button></div></div>
+</div>
+<div id="extraGroup"><div class="rule"></div>
+<fieldset class="extras"><legend>Optional extras</legend>
+<label class="addon"><input id="fridge" type="checkbox"><span>Inside the fridge</span><span></span></label>
+<label class="addon"><input id="oven" type="checkbox"><span>Inside the oven</span><span></span></label>
+<label class="addon"><input id="cabinets" type="checkbox"><span>Inside empty cabinets</span><span></span></label>
+</fieldset></div>
+</section>
+<div>
+<aside id="estimate" class="receipt" aria-label="Price breakdown">
+<div class="pair"><h2 class="eyebrow">Estimated total</h2><button class="link" id="reset">Reset</button></div>
+<div class="total" aria-live="polite" id="amount"></div>
+<p class="small" id="summary"></p>
+<div class="rule"></div>
+<div id="details"></div>
+<div class="rule"></div>
+<p class="small" id="terms"></p>
+<div class="actions">
+<a id="request" class="button light"><i data-i="mail"></i>Open email draft</a>
+<button id="copy" class="button ghost"><i data-i="copy"></i>Copy estimate</button>
+<button class="button ghost" id="print"><i data-i="print"></i>Print / PDF</button>
+</div>
+<div role="status" id="copyMsg" hidden=""></div>
+<textarea aria-label="Estimate to copy" id="manual" readonly="" hidden=""></textarea>
+</aside>
+<p id="bottom"></p></div>
+</div>
+</main>
+
+
+<script type="application/json" id="rates">{"brand":"Clover Cleaning","email":"","base":65,"min":100,"bed":15,"bath":25,"deep":50,"move":80,"fridge":25,"oven":30,"cabinets":40,"sample":true}</script>
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded',()=>{
+const template=typeof initEditor==='function'?document.documentElement.cloneNode(true):null;
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const icons={
+ house:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+ shine:'M10 3q0 9-8 9 8 0 8 9 0-9 8-9-8 0-8-9ZM19 2v6M16 5h6M19 16v6M16 19h6',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M8 4.5l9 5V13',
+ minus:'M5 12h14',plus:'M5 12h14M12 5v14',copy:'M9 9h12v12H9ZM15 5V3H3v12h2',
+ print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1',
+ mail:'M2 5h20v14H2ZM2 5l10 8L22 5',download:'M12 3v12M6 9l6 6 6-6M4 16v5h16v-5',
+ settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7ZM13 15h4v4h-4Z',
+ book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5Q16 3 12 6v15',close:'M5 5l14 14M19 5 5 19'
+};
+all('[data-i]').forEach(i=>i.outerHTML='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i.dataset.i]+'"/></svg>');
+const config=JSON.parse($('#rates').textContent), extras=['fridge','oven','cabinets'];
+const money=d=>d.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(d)?0:2,maximumFractionDigits:2});
+const plural=(n,noun)=>n+' '+noun+(n===1?'':'s');
+const state={beds:2,baths:1};
+let quote='';
+function compute(c){
+  const mode=Number($('input[name=type]:checked').value),type=['Standard','Deep clean','Move-out'][mode];
+  const list=[['Base charge',c.base],[plural(state.beds,'bedroom'),c.bed*state.beds],[plural(state.baths,'bathroom'),state.baths*c.bath]];
+  let subtotal=list.reduce((sum,[k,v])=>sum+v,0);
+  const rate=[0,c.deep,c.move][mode];
+  if(rate){const up=Math.round(subtotal*rate)/100;list.push([type+' (+'+rate+'%)',up]);subtotal+=up}
+  if(subtotal<c.min){list.push(['To meet minimum',Math.round((c.min-subtotal)*100)/100]);subtotal=c.min}
+  let included=0;
+  extras.forEach(id=>{
+    const field=$('#'+id);
+    if(c[id]&&field.checked){list.push([field.nextElementSibling.textContent,c[id]]);subtotal+=c[id];included++}
+  });
+  return {list,subtotal:Math.round(subtotal*100)/100,included,type,summary:type+' · '+plural(state.beds,'bed')+' · '+plural(state.baths,'bath')};
+}
+function update(){
+  const c=config, {list,subtotal,type,summary}=compute(c);
+  extras.forEach(id=>{
+    const field=$('#'+id);
+    field.parentNode.hidden=!c[id];field.parentNode.lastElementChild.textContent='+'+money(c[id]);
+
+  });
+  $('#extraGroup').hidden=extras.every(k=>!c[k]);
+  for(const k of ['beds','baths']) $('#'+k).value=state[k];
+  all('[data-room]').forEach(b=>{const n=state[b.dataset.room]+Number(b.dataset.delta);b.disabled=n<0||n>20});
+  $('#details').replaceChildren();
+  list.forEach(([label,price])=>{
+    const div=document.createElement('div');div.className='pair item';
+    for(const txt of [label,money(price)]){const span=document.createElement('span');span.textContent=txt;div.append(span)}
+    $('#details').append(div)
+  });
+  $('#amount').textContent=$('#quickAmount').textContent=money(subtotal);
+  $('#summary').textContent=summary;
+  $('#terms').textContent=(c.sample?'Demo only. ':'')+'Estimate in USD before tax. Final price and availability depend on home size, condition and scope. Confirm with the cleaner before booking.';
+  $('#badge').hidden=!c.sample;
+  document.title=c.brand+' | Cleaning estimate';
+  $('#name').textContent=c.brand;
+  $('#bottom').textContent=c.email||'';
+  quote=[c.brand+(c.sample?' (sample rates)':''),type+' • One visit',...list.map(([k,v])=>k+' — '+money(v)),'Estimated total — '+money(subtotal),'',$('#terms').textContent,c.email].join('\n').trim();
+  const mail=$('#request');
+  mail.hidden=!c.email;
+  if(c.email)mail.href='mailto:'+encodeURIComponent(c.email).replace('%40','@')+'?subject='+encodeURIComponent('Cleaning inquiry • '+type)+'&body='+encodeURIComponent('Hello, could you confirm this estimate and your availability?\n\n'+quote);
+  else mail.removeAttribute('href');
+  $('#copy').classList.toggle('light',!c.email);
+  $('#copy').classList.toggle('ghost',!!c.email);
+  $('#print').style.gridColumn=c.email?'auto':'1/-1';
+  $('#manual').hidden=$('#copyMsg').hidden=true;
+}
+function resetEstimate(){
+  state.beds=2;state.baths=1;$('input[name=type]').checked=true;all('.addon input').forEach(n=>n.checked=false);update()
+}
+all('[data-room]').forEach(b=>b.onclick=()=>{state[b.dataset.room]+=Number(b.dataset.delta);update()});
+all('.sheet input').forEach(x=>x.onchange=update);
+$('#reset').onclick=resetEstimate;
+$('#print').onclick=()=>window.print();
+$('#copy').onclick=async()=>{
+  const message=$('#copyMsg');
+  try{await navigator.clipboard.writeText(quote);message.textContent='Estimate copied.'}
+  catch{const area=$('#manual');area.value=quote;area.hidden=false;area.select();message.textContent='Select and copy the estimate below.'}
+  message.hidden=false;
+};
+resetEstimate();
+if(template)initEditor({$,all,config,template,money,compute,update});
+});
+</script>
+
+
+
+</body></html>
